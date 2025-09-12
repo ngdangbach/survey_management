@@ -17,13 +17,13 @@ class JwtMiddleware
         $token = $request->cookie('jwt_token'); // Lấy token từ cookie
 
         if (!$token) {
-            return redirect('/login'); // Chưa login
+            return redirect('/auth/login'); // Chưa login
         }
 
         try {
             $user = JWTAuth::setToken($token)->authenticate();
         } catch (Exception $e) {
-            return redirect('/login'); // Token invalid hoặc expired
+            return redirect('/auth/login'); // Token invalid hoặc expired
         }
 
         return $next($request);

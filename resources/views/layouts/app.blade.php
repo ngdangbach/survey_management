@@ -26,25 +26,70 @@
             margin-left: 220px;
             padding: 20px;
         }
+        .form-control::placeholder {
+            color: #C0C0C0;
+        }
+        .table thead th {
+            color: #64707E;           
+        }
+        .nav-link.active {
+            color: #2993D0;
+        }
+        .nav-link {
+            color: #000000;
+        }
+        button.btn{
+            border-color: #2993D0;
+        }
+        button.btn-primary {
+            background-color: #2993D0; 
+            color: white;
+        }
+        td, th {
+            vertical-align: middle;
+        }
+        .btn:hover {
+            background-color: #1E6FA5; 
+            color: white;
+        }
+        tbody tr {
+            height: 60px;
+        }
+        .table > thead > tr {
+            background-color: #FAFAFA;
+        }
+        .content {
+            background-color: #FAFAFA;
+        }
     </style>
 </head>
 <body>
     <div class="d-flex">
         <!-- Sidebar -->
         <div class="sidebar bg-white p-3">
-            <div class="fw-bold" style="color: #2993D0">Survey Management</div>
+            <div class="fw-bold" style="color: #2993D0">フォーム送信代行管理</div>
             <ul class="nav flex-column mt-4">
                 <li class="nav-item">
-                    <a class="nav-link" style="color: #2993D0" href="#">Surveys</a>
+                    <a
+                        class="nav-link {{ request()->routeIs('surveys.*') ? 'active' : '' }}"
+                        href={{ route('surveys.index') }}
+                    >
+                        案件一覧
+                    </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-black" href="#">会社一覧</a>
+                    <a
+                        class="nav-link {{ request()->routeIs('companies.*') ? 'active' : '' }}"
+                        href="{{ route('companies.index') }}"
+                    >
+                        会社一覧
+                    </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-black" href="#">リスト</a>
+                    <a class="nav-link" href="#">リスト</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-black" href="#">アカウント一覧</a>
+                    <a class="nav-link" href="#">アカウント一覧</a>
                 </li>
                 <li class="nav-item">
                     <a href={{ route('logout') }} 
@@ -60,7 +105,7 @@
         </div>
 
         <!-- Main content -->
-        <div class="content bg-light flex-grow-1 min-vh-100">
+        <div class="content flex-grow-1 min-vh-100">
             @yield('content')
         </div>
     </div>

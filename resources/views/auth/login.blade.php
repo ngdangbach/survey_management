@@ -1,7 +1,7 @@
 @extends('layouts.auth')
 
 @section('content')
-        <form method="POST" action="{{ route('login') }}" class="d-flex justify-content-center align-items-center flex-column" style="height: 100vh;">
+        <form method="POST" action="{{ route('auth.login') }}" class="d-flex justify-content-center align-items-center flex-column" style="height: 100vh;">
         <!-- Include CSRF token for security -->
         @csrf
         <div class="card p-4">

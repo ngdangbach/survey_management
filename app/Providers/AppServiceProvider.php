@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\URL;
 
@@ -12,7 +13,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
         $this->app->bind(
             \App\Http\Repositories\Contracts\UserRepositoryInterface::class,
             \App\Http\Repositories\Eloquent\UserRepository::class
@@ -25,7 +25,8 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         if (config('app.env') === 'production') {
-        URL::forceScheme('https');
-    }
+            URL::forceScheme('https');
+        }
+        Paginator::useBootstrapFive();
     }
 }

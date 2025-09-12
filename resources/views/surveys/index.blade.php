@@ -3,12 +3,11 @@
 @section('title', 'Surveys')
 
 @section('content')
-    <h4>Surveys</h4>
-    <pre id="userInfo"></pre>
-    <form class="d-flex">
+    <h4>案件一覧</h4>
+    <div class="d-flex">
         <input class="form-control mt-2 ps-3 w-50" type="search" placeholder="案件名・会社名">
-        <button class="btn ms-auto" type="submit">+ 追加</button>
-    </form>
+        <button class="btn btn-primary ms-auto" type="submit">+ 追加</button>
+    </div>
     <hr>
     <div style="color: #AFAFAF">1~10件目を表示 / 全50件</div>
     <table class="table table-hover mt-3">
@@ -52,62 +51,14 @@
             <li class="page-item disabled"><a class="page-link" href="#">></a></li>
         </ul>
     </nav>
-</div>
+    </div>
 
-<!-- <script>
-async function loadUser() {
-    const token = localStorage.getItem("token");
-    if (!token) {
-        // chưa có token -> quay lại login
-        window.location.href = '/login';
-        return;
-    }
-
-    try {
-        const res = await fetch('/api/me', {
-            headers: {
-                'Authorization': 'Bearer ' + token,
-                'Accept': 'application/json'
-            }
-        });
-
-        if (res.status === 401) {
-            // token hết hạn hoặc không hợp lệ
-            localStorage.removeItem('token');
-            window.location.href = '/login';
-            return;
-        }
-
-        const data = await res.json();
-        document.getElementById("userData").textContent = JSON.stringify(data, null, 2);
-    } catch (err) {
-        document.getElementById("userData").textContent = "Không lấy được thông tin người dùng";
-    }
-}
-
-document.getElementById("logoutBtn").addEventListener("click", function () {
-    localStorage.removeItem("token");
-    window.location.href = '/login';
-});
-
-loadUser();
-</script> -->
 @endsection
 
 <style>
-    form button.btn {
-        background-color: #2993D0; 
-        color: white;
-    }
-    .table thead th {
-        color: #64707E;
-    }
     #status {
         color: #C21010;
         background-color: #FFD9D9;
         border-radius: 20px;
-    }
-    td, th {
-        vertical-align: middle;
     }
 </style>

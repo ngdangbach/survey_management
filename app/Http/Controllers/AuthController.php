@@ -16,7 +16,7 @@ class AuthController extends Controller
 
     public function showLoginForm()
     {
-       return view('login'); 
+       return view('auth.login'); 
     }
     public function login(LoginRequest $request)
     {
@@ -27,7 +27,7 @@ class AuthController extends Controller
         }
 
         // Set token trong cookie HttpOnly
-        return redirect('/surveys')
+        return redirect('/surveys/index')
             ->cookie('jwt_token', $token, 60 * 24, null, null, false, true);
     }
     
@@ -35,7 +35,7 @@ class AuthController extends Controller
 
         $this->authService->logout();
 
-        return redirect('/login')
+        return redirect('/auth/login')
             ->cookie('jwt_token', '', -1, null, null, false, true);
     }
 
