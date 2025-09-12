@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Repositories\Eloquent;
+
 use App\Http\Repositories\Contracts\UserRepositoryInterface;
 use App\Models\User;
 

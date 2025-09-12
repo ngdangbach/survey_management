@@ -3,11 +3,17 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Company;
-use Illuminate\Support\Facades\Auth;
+use App\Http\Services\CompanyService;
 
 class CompanyController extends Controller
 {
+    protected CompanyService $companyService;
+
+    public function __construct(CompanyService $companyService)
+    {
+        $this->companyService = $companyService;
+    }
+
     public function create()
     {
         return view('companies.create');
@@ -25,23 +31,16 @@ class CompanyController extends Controller
             'email' => 'required|email|max:255',
         ]);
 
-        $validated['submitter_id'] = Auth::id(); 
-        Company::create($validated);
+        $this->companyService->createCompany($validated);
 
         return redirect()->route('companies.index')->with('success', 'Company has been added!');
     }
+
     public function index(Request $request)
     {
-        // Search function
-        $query = Company::query();
-
-        if ($request->filled('search')) {
-            $search = $request->input('search');
-            $query->where('company_name', 'like', "%{$search}%");
-        }
-        
-        //Pagination function
-        $companies = $query->orderBy('id','desc')->paginate(10);
+        $companies = $this->companyService->getCompaniesWithSearch(
+            $request->input('search')
+        );
 
         return view('companies.index', compact('companies'));
     }
