@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 class Survey extends Model
 {
     protected $fillable = [
+        'user_id',
+        'company_id',
         'title',
         'status',
         'content',
@@ -16,4 +18,12 @@ class Survey extends Model
         'inquiry_details',
 
     ];
+    public function submitter()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+    public function landingPage()
+    {
+        return $this->hasOne(LandingPage::class);
+    }
 }

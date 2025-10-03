@@ -5,8 +5,13 @@
 @section('content')
     <h4>案件一覧</h4>
     <div class="d-flex">
-        <input class="form-control mt-2 ps-3 w-50" type="search" placeholder="案件名・会社名">
-        <button class="btn btn-primary ms-auto" type="submit">+ 追加</button>
+        <x-search-bar name="search" action="{{ route('surveys.index') }}" placeholder="案件名・会社名" />
+        <button 
+            class="btn btn-primary ms-auto h-25" 
+            onclick="window.location='{{ route('surveys.create') }}'"
+        >
+            + 追加
+        </button>
     </div>
     <hr>
     <div style="color: #AFAFAF">1~10件目を表示 / 全50件</div>

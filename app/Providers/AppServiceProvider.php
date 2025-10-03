@@ -9,6 +9,10 @@ use App\Http\Repositories\Contracts\CompanyRepositoryInterface;
 use App\Http\Repositories\Eloquent\CompanyRepository;
 use App\Http\Repositories\Contracts\UserRepositoryInterface;
 use App\Http\Repositories\Eloquent\UserRepository;
+use App\Http\Repositories\Contracts\SurveyRepositoryInterface;
+use App\Http\Repositories\Eloquent\SurveyRepository;
+use App\Http\Repositories\Contracts\LandingPageRepositoryInterface;
+use App\Http\Repositories\Eloquent\LandingPageRepository;
 class AppServiceProvider extends ServiceProvider
 {
     /**
@@ -23,6 +27,14 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(
             CompanyRepositoryInterface::class,
             CompanyRepository::class
+        );
+        $this->app->bind(
+            SurveyRepositoryInterface::class,
+            SurveyRepository::class
+        );
+        $this->app->bind(
+            LandingPageRepositoryInterface::class,
+            LandingPageRepository::class
         );
     }
 

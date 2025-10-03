@@ -17,7 +17,7 @@
                 <label for="password">Password</label>
                 <input class="form-control" type="password" name="password" placeholder="パスワードを入力" required>
             </div>
-            <button type="submit" class="btn btn-success">Sign in</button><br>
+            <button type="submit" class="btn btn-primary">Sign in</button><br>
         </div>
     </form>
 <!-- <script>
